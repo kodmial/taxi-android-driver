@@ -1,0 +1,23 @@
+name: Continuum Contract Gate
+
+on:
+  pull_request:
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  validate:
+    uses: kodmial/continuum/.github/workflows/continuum-validation.yml@main
+    secrets: inherit
+    with:
+      continuum_ref: main
+      runner: ubuntu-latest
+      auto_detect: 'false'
+      prepare_command: 'source scripts/ci-prepare.sh && chmod +x gradlew && ./gradlew --version'
+      build_command: './gradlew --no-daemon --stacktrace assembleDebug'
+      test_command: './gradlew --no-daemon testDebugUnitTest lintDebug'
+      status_context: continuum/contract-gate
