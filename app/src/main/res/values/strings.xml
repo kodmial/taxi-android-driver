@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Такси — водитель</string>
+    <string name="driver_title">Кабинет водителя</string>
+    <string name="earnings">Заработок за смену: 0 ₽</string>
+    <string name="status_online">На линии</string>
+    <string name="status_offline">Офлайн</string>
+    <string name="status_busy">На заказе</string>
+    <string name="message_shift_not_started">Смена не начата</string>
+    <string name="message_online">Вы на линии. Ожидайте заказ.</string>
+    <string name="message_shift_ended">Смена завершена</string>
+    <string name="message_order_accepted">Заказ принят. Следуйте к клиенту.</string>
+    <string name="demo_order_title">Новый заказ (демо)</string>
+    <string name="demo_order_route">ул. Ленина, 1 → Аэропорт</string>
+    <string name="accept_order">Принять заказ</string>
 </resources>

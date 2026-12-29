@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
@@ -45,7 +46,14 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun DriverHomeScreen() {
     var isOnline by remember { mutableStateOf(false) }
-    var statusMessage by remember { mutableStateOf("Смена не начата") }
+    var isBusy by remember { mutableStateOf(false) }
+    var statusMessageRes by remember { mutableStateOf(R.string.message_shift_not_started) }
+
+    val statusLabelRes = when {
+        isBusy -> R.string.status_busy
+        isOnline -> R.string.status_online
+        else -> R.string.status_offline
+    }
 
     Column(
         modifier = Modifier
@@ -54,12 +62,12 @@ private fun DriverHomeScreen() {
         verticalArrangement = Arrangement.Top
     ) {
         Text(
-            text = "Кабинет водителя",
+            text = stringResource(R.string.driver_title),
             style = MaterialTheme.typography.headlineMedium
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Заработок за смену: 0 ₽",
+            text = stringResource(R.string.earnings),
             style = MaterialTheme.typography.bodyLarge
         )
         Spacer(modifier = Modifier.height(24.dp))
@@ -70,17 +78,21 @@ private fun DriverHomeScreen() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = if (isOnline) "На линии" else "Офлайн",
+                text = stringResource(statusLabelRes),
                 style = MaterialTheme.typography.titleMedium
             )
             Switch(
                 checked = isOnline,
+                enabled = !isBusy,
                 onCheckedChange = { checked ->
                     isOnline = checked
-                    statusMessage = if (checked) {
-                        "Вы на линии. Ожидайте заказ."
+                    if (!checked) {
+                        isBusy = false
+                    }
+                    statusMessageRes = if (checked) {
+                        R.string.message_online
                     } else {
-                        "Смена завершена"
+                        R.string.message_shift_ended
                     }
                 }
             )
@@ -88,24 +100,24 @@ private fun DriverHomeScreen() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        if (isOnline) {
+        if (isOnline && !isBusy) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Новый заказ (демо)",
+                        text = stringResource(R.string.demo_order_title),
                         style = MaterialTheme.typography.titleMedium
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(text = "ул. Ленина, 1 → Аэропорт")
+                    Text(text = stringResource(R.string.demo_order_route))
                     Spacer(modifier = Modifier.height(12.dp))
                     Button(
                         onClick = {
-                            isOnline = false
-                            statusMessage = "Заказ принят. Следуйте к клиенту."
+                            isBusy = true
+                            statusMessageRes = R.string.message_order_accepted
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Принять заказ")
+                        Text(stringResource(R.string.accept_order))
                     }
                 }
             }
@@ -113,7 +125,7 @@ private fun DriverHomeScreen() {
 
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = statusMessage,
+            text = stringResource(statusMessageRes),
             style = MaterialTheme.typography.bodyMedium
         )
     }
